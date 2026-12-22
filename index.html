@@ -26,12 +26,15 @@
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    min-height: 100dvh;
     line-height: 1.6;
     overflow-x: hidden;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 22px;
+    gap: 28px;
+    padding: 40px 22px 28px;
   }
   body::before {
     content: '';
@@ -167,12 +170,45 @@
     border-color: var(--gold);
     color: #13241d;
   }
+  footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  footer a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(227, 185, 92, 0.28);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  footer a:hover, footer a:focus-visible {
+    color: var(--gold);
+    border-color: var(--gold);
+    outline: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  }
   @media (max-width: 520px) {
-    body { padding: 28px 16px; align-items: flex-start; }
-    .card { padding: 20px; }
+    body { padding: 24px 14px 20px; gap: 20px; justify-content: flex-start; }
+    .grid { grid-template-columns: 1fr; gap: 12px; }
+    .card { padding: 18px; gap: 12px; }
+    .logo { width: 42px; height: 42px; }
+    .card h2 { font-size: 1rem; }
+    .card p { font-size: 0.86rem; }
+    footer { font-size: 0.78rem; padding-top: 18px; }
   }
 </style>
 </head>
@@ -272,5 +308,10 @@
     </a>
 
   </main>
+
+  <footer>
+    Hazırlayan: Muhammed Mustafa Aydoğan &middot;
+    <a href="https://mustafaydogan.netlify.app" target="_blank" rel="noopener noreferrer">mustafaydogan.netlify.app</a>
+  </footer>
 </body>
 </html>
